@@ -1,16 +1,10 @@
-const express = require('express');
-const router = express.Router();
-const ethers = require('ethers');
-const provider = new ethers.JsonRpcProvider('https://sepolia.infura.io/v3/YOUR_INFURA_KEY'); // Miễn phí key
-const contractAddress = '0xYourContractAddress';
-const abi = [/* ABI từ contract */];
-const contract = new ethers.Contract(contractAddress, abi, provider);
-
-router.post('/share', async (req, res) => {
-  const { userAddress, content } = req.body;
-  // Lưu off-chain trước, rồi call contract
-  await contract.addPoints(userAddress, 10); // Thưởng 10 điểm
-  res.send('Shared on-chain!');
-});
-
-module.exports = router;
+/**
+ * Legacy Grok scaffold used ethers + Infura placeholder.
+ * LICH30 máy: on-chain share lives in server.js under MOCK_CHAIN only.
+ * This module is retained as a no-op export so accidental requires fail closed.
+ */
+module.exports = function shareRouterDisabled() {
+  throw new Error(
+    'share router disabled: use POST /api/share on server.js (MOCK_CHAIN=1). No Infura/secrets in sandbox.',
+  );
+};

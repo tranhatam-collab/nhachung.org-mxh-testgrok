@@ -1,0 +1,15 @@
+{
+  "name": "nhachung.org-mxh-testgrok",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Sandbox MXH scaffold (Grok test) — LICH30 máy only. Not production Nhà Chung.",
+  "scripts": {
+    "install:backend": "npm --prefix backend ci --omit=dev",
+    "start:backend": "npm --prefix backend start",
+    "smoke": "node scripts/smoke.mjs",
+    "lich30:may": "npm run install:backend && npm run smoke"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
